@@ -1,3 +1,4 @@
+import React, { useRef } from "react";
 import {
   Button,
   Card,
@@ -8,15 +9,16 @@ import {
 } from "semantic-ui-react";
 import { ChangeEvent, useState } from "react";
 import { Activity } from "../../../layout/models/Activity";
+import { useStore } from "../../../stores/Store";
 
 interface props {
-  SelectedActivity: Activity | undefined;
-  CloseForm: () => void;
   CreateOrEditActivity: (activity: Activity) => void;
   submitting: boolean;
 }
 export default function ActivityForm(props: props) {
-  const InitActivity = props.SelectedActivity ?? {
+  const { ActivityStore } = useStore();
+
+  const InitActivity = ActivityStore.SelectedActivity ?? {
     id: "",
     title: "",
     date: "",
@@ -90,7 +92,7 @@ export default function ActivityForm(props: props) {
           floated="right"
           type="button"
           content="cancell"
-          onClick={props.CloseForm}
+          onClick={() => ActivityStore.CloseForm()}
           negative
         ></Button>
       </Form>

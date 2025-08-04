@@ -1,24 +1,20 @@
 // کتابخانه مدیریت state
 import {
   makeAutoObservable,
-  makeObservable,
-  observable,
   runInAction,
 } from "mobx";
 import { Activity } from "../layout/models/Activity";
 import agent from "../Api/agent";
 
+
+
 export default class ActivityStore {
-  //   Title = "hello form mobx";
   activities: Activity[] = [];
-  SelectedActivity: Activity | null = null;
+  SelectedActivity: Activity | undefined = undefined;
   editmode: boolean = false;
   constructor() {
-    // makeObservable(this, {
-    //   Title: observable,
     makeAutoObservable(this);
   }
-
 
   Loadactivities = async () => {
     try {
@@ -32,5 +28,19 @@ export default class ActivityStore {
     } catch (error) {
       console.log(error);
     }
+  };
+
+  SelectActivity = (id?: string) => {
+          this.SelectedActivity=this.activities.find((ac) => ac.id === id);
+  };
+  CancellSelectedActivity = () => {
+    this.SelectedActivity=(undefined);
+  };
+  OpenForm = (id?: string) => {
+    id ? this.SelectActivity(id) : this.CancellSelectedActivity();
+    this.editmode=(true);
+  };
+  CloseForm = () => {
+    this.editmode=(false);
   };
 }

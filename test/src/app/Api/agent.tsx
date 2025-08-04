@@ -16,10 +16,10 @@ const Requests = {
 
 const Activities = {
   List:()=>  Requests.get<Activity[]>(`/Activities`),
-  Details:(id:string) => Requests.get<Activity>(`/Activities/${id}`),
+  Details:(id:string) => Requests.get<void>(`/Activities/GetById?id=${id}`),
   Create: (Activity:Activity) => Requests.post<void>(`/Activities`,Activity),
   Update: (Activity:Activity) => Requests.put<void>(`/Activities/${Activity.id}`,Activity),
-  Delete: (id:string) => Requests.del<void>(`/Activities/${id}`)
+  Delete: (id:string) => Requests.del<void>(`/Activities/Delete?id=${id}`)
 };
 
 const agent = {

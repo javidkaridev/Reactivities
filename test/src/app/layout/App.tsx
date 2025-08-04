@@ -6,10 +6,11 @@ import Navbar from "./Navbar";
 import { Container } from "semantic-ui-react";
 import ActivityDashboard from "../futures/activity/dashboard/ActivityDashboard";
 import agent from "../Api/agent";
-import { UseStore } from "../stores/Store";
-
+import { useStore } from "../stores/Store";
+import { v4 as uuid } from "uuid";
+ 
 function App() {
-  const { ActivityStore } = UseStore();
+  const { ActivityStore } = useStore();
 
   const [activities, setactivities] = useState<Activity[]>([]);
   const [SelectedActivity, setSelectedActivity] = useState<
@@ -19,37 +20,9 @@ function App() {
   const [Submitting, setSubmitting] = useState<boolean>(false);
 
   useEffect(() => {
-    // axios.get("https://localhost:7260/api/Activities").then((response) => {
-    //   console.log(response.data);
-    //   setactivities(response.data);
-    // });
+    ActivityStore.Loadactivities();
+   }, [ActivityStore]);
 
-    // agent.Activities.List.then((response) => {
-    //   response.forEach((activity) => {
-    //     activity.date = activity.date.split("T")[0];
-    //     activities.push(activity);
-    //   });
-
-     // setactivities(response);
-     ActivityStore.Loadactivities();
-     setactivities(ActivityStore.activities);
-   // });
-  }, [ActivityStore]);
-
-  function HandleSelectedActivity(id: string) {
-    setSelectedActivity(activities.find((ac) => ac.id === id));
-  }
-  function HandleCancellSelectedActivity() {
-    setSelectedActivity(undefined);
-  }
-  function HandleOpenForm(id: string) {
-    id ? HandleSelectedActivity(id) : HandleCancellSelectedActivity();
-
-    seteditmode(true);
-  }
-  function HandleCloseForm() {
-    seteditmode(false);
-  }
   function HandleCreateOrEditActivity(activity: Activity) {
     setSubmitting(true);
     if (activity.id) {
@@ -75,27 +48,22 @@ function App() {
     }
   }
   function HandleDeleteActivity(id: string) {
-    agent.Activities.Delete(id).then(() => {
-      setactivities([...activities.filter((a) => a.id !== id)]);
+      agent.Activities.Delete(id).then(() => {
+        setactivities([...activities.filter((a) => a.id !== id)]);
 
-      setSubmitting(false);
-    });
+        setSubmitting(false);
+      });
   }
   return (
     <div>
-      <Navbar OpenForm={HandleOpenForm} />
+      {/* <Navbar OpenForm={HandleOpenForm} /> */}
+      <Navbar />
 
       {/* <h2>{ActivityStore.Title}</h2> */}
-      
+
       <Container style={{ marginTop: "7em" }}>
         <ActivityDashboard
           Activities={ActivityStore.activities}
-          SelectedActivity={SelectedActivity}
-          SelectActivity={HandleSelectedActivity}
-          CancellActivity={HandleCancellSelectedActivity}
-          OpenForm={HandleOpenForm}
-          CloseForm={HandleCloseForm}
-          editmode={editmode}
           CreateOrEditActivity={HandleCreateOrEditActivity}
           DeleteActivity={HandleDeleteActivity}
           submitting={Submitting}
@@ -106,6 +74,6 @@ function App() {
 }
 
 export default App;
-function uuid(): string {
-  throw new Error("Function not implemented.");
-}
+ 
+
+ 

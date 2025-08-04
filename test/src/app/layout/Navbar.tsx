@@ -1,13 +1,10 @@
-import React from "react";
-import { Button, Container, Menu, MenuItem } from "semantic-ui-react";
+import {  Button, Container, Menu } from "semantic-ui-react";
+import { useStore } from "../stores/Store";
  
-interface props {
-  OpenForm: (id:string) =>void;
+ 
+export default function Navbar() {
+  const {ActivityStore}=useStore();
 
-}
-
-
-export default function Navbar(props:props) {
   return (
     <Menu inverted fixed="top">
       <Container>
@@ -19,7 +16,8 @@ export default function Navbar(props:props) {
         <Menu.Item name="Activites"> Activites </Menu.Item>
 
         <Menu.Item name="Activites">
-            <Button positive content="Create Activity" onClick={()=>props.OpenForm('0')} /></Menu.Item>
+            <Button positive content="Create Activity" onClick={()=>ActivityStore.OpenForm()} />
+            </Menu.Item>
       </Container>
     </Menu>
   );

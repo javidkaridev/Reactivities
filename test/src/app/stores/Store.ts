@@ -11,6 +11,6 @@ export const store: Store = {
 
 export const StoreContext = createContext(store);
 
-export function UseStore() {
+export function useStore() {
   return useContext(StoreContext);
 }

@@ -1,4 +1,4 @@
-import React, { SyntheticEvent, useState } from "react";
+import React, { SyntheticEvent, useRef, useState } from 'react';  
 import {
   Button,
   Grid,
@@ -11,16 +11,18 @@ import {
   Segment,
 } from "semantic-ui-react";
 import { Activity } from "../../../layout/models/Activity";
+import { useStore } from "../../../stores/Store";
 
 interface props {
   Activities: Activity[];
-  SelectActivity: (id: string) => void;
   DeleteActivity: (id: string) => void;
   submitting: boolean;
 }
 
 export default function ActivityList(prop: props) {
   const [target, setTarget] = useState("");
+  const { ActivityStore } = useStore();
+
   function HandleDeleteActivity(
     e: SyntheticEvent<HTMLButtonElement>,
     id: string
@@ -47,7 +49,7 @@ export default function ActivityList(prop: props) {
                 <Button
                   content="view"
                   onClick={() => {
-                    prop.SelectActivity(activity.id);
+                    ActivityStore.SelectActivity(activity.id);
                   }}
                   floated="right"
                   color="blue"
@@ -71,3 +73,5 @@ export default function ActivityList(prop: props) {
     </Segment>
   );
 }
+ 
+
